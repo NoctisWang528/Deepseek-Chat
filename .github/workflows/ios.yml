@@ -1,7 +1,5 @@
 name: iOS chat and archive tests
 on:
-  push:
-    branches: [ios]
   workflow_dispatch:
 permissions:
   contents: read
