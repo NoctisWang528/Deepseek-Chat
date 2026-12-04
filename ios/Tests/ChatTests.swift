@@ -6,7 +6,18 @@ import WebKit
 /// All JavaScript runs in the installed app's WKWebView. The only mocked boundary is the network.
 @MainActor
 final class ChatTests: XCTestCase {
+    // A dedicated WebKit profile keeps simulator fixtures out of the app's normal history.
+    private let storeID = UUID(uuidString: "A4276DDD-C828-4DC9-A990-161505C28291")!
     private var controller: ChatViewController!
+
+    override func tearDown() async throws {
+        if let store = controller?.webView.configuration.websiteDataStore {
+            await store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+        }
+        controller = nil
+        try await super.tearDown()
+    }
+
     private var web: WKWebView { controller.webView }
 
     private func js(_ body: String, _ arguments: [String: Any] = [:]) async throws -> Any? {
@@ -19,6 +30,7 @@ final class ChatTests: XCTestCase {
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         let page = try? await js("return document.body.innerText.slice(-1400)")
+        print("Unsatisfied condition:", expression, "Page:", page ?? "(unavailable)")
         throw NSError(domain: "ChatTests", code: 1, userInfo: [
             NSLocalizedDescriptionKey: "Timed out waiting for \(expression). Page: \(String(describing: page))"
         ])
@@ -39,7 +51,15 @@ final class ChatTests: XCTestCase {
 
     func testHistoryAndChat() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
-        controller = try XCTUnwrap(scene.windows.compactMap { $0.rootViewController as? ChatViewController }.first)
+        // The fixture must never replace a user's real IndexedDB or API key, even on a development device.
+        let testWindow = UIWindow(windowScene: scene)
+        controller = ChatViewController(dataStore: WKWebsiteDataStore(forIdentifier: storeID))
+        testWindow.rootViewController = controller
+        testWindow.makeKeyAndVisible()
+        defer {
+            testWindow.isHidden = true
+            testWindow.rootViewController = nil
+        }
         try await waitFor("window.__dsAppMounted")
         _ = try await js("localStorage.setItem('chat-demo:locale','en-US'); localStorage.removeItem('chat-demo:api-key')")
         _ = try await js("window.beforeChatTestReload = true")

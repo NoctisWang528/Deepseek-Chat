@@ -729,7 +729,9 @@ const useHistoryImport = () => {
       setStatus(
         isHistoryImportAborted(error)
           ? { key: 'historyImportCancelled' }
-          : { key: 'historyImportFailed', error: true }
+          : iosClient
+            ? errorStatus('iosHistoryImportFailed', error)
+            : { key: 'historyImportFailed', error: true }
       )
     } finally {
       importing.current = false

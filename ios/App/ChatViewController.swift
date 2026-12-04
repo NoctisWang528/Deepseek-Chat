@@ -32,10 +32,19 @@ final class BundleContent: NSObject, WKURLSchemeHandler {
 final class ChatViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
     private(set) var webView: WKWebView!
     let exporter = ArchiveExporter()
+    private let dataStore: WKWebsiteDataStore
+
+    init(dataStore: WKWebsiteDataStore = .default()) {
+        self.dataStore = dataStore
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { nil }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         let config = WKWebViewConfiguration()
+        config.websiteDataStore = dataStore
         config.setURLSchemeHandler(BundleContent(), forURLScheme: BundleContent.home.scheme!)
         config.userContentController.addScriptMessageHandler(exporter, contentWorld: .page, name: "historyExport")
         config.allowsInlineMediaPlayback = true
