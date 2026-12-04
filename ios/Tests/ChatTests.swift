@@ -69,7 +69,7 @@ final class ChatTests: XCTestCase {
         let mobile = try await js("return matchMedia('(max-width: 767px)').matches") as? Bool
         XCTAssertEqual(mobile, UIDevice.current.userInterfaceIdiom == .phone)
         let hasSearch = try await js("return !!document.querySelector('button[aria-label=Search]')")
-        XCTAssertEqual(hasSearch as? Bool, false)
+        XCTAssertEqual(hasSearch as? Bool, true)
         let fixture = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "history-v3", withExtension: "zip"))
         try await importFile(Data(contentsOf: fixture))
         try await waitFor("document.body.innerText.includes('Imported 1 chat')")
@@ -140,11 +140,14 @@ final class ChatTests: XCTestCase {
                 {type:'message_start',message:{}},
                 {type:'content_block_start',index:0,content_block:{type:'text',text:''}},
                 {type:'content_block_delta',index:0,delta:{type:'text_delta',text:'Reply from stream'}},
+                {type:'content_block_delta',index:0,delta:{type:'citations_delta',
+                  citation:{type:'web_search_result_location',url:'https://example.org/report',title:'Report'}}},
                 {type:'content_block_stop',index:0}, {type:'message_stop'}
               ];
               const body = events.map(e => 'event: '+e.type+'\\ndata: '+JSON.stringify(e)+'\\n\\n').join('');
               return new Response(body,{headers:{'Content-Type':'text/event-stream'}});
             };
+            document.querySelector('button[aria-label=Search]').click();
             const field = document.querySelector('textarea');
             Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'Hello');
             field.dispatchEvent(new Event('input',{bubbles:true}));
@@ -152,7 +155,11 @@ final class ChatTests: XCTestCase {
         try await waitFor("document.querySelector('button[aria-label=Send]')?.getAttribute('aria-disabled') === 'false'")
         _ = try await js("document.querySelector('button[aria-label=Send]').click()")
         try await waitFor("document.body.innerText.includes('Reply from stream')")
-        let sent = try await js("return !('tools' in window.testRequest) && window.testRequest.stream === true") as? Bool
+        try await waitFor("document.querySelector('.ds-markdown-cite')?.textContent === '1'")
+        let sent = try await js("""
+            return window.testRequest.tools.map(t => t.name).join(',') === 'deepseek_read_url,deepseek_web_search'
+                && window.testRequest.stream === true
+            """) as? Bool
         XCTAssertEqual(sent, true)
     }
 }

@@ -246,7 +246,7 @@ export const useSettings = create<Settings>(() => ({
   fontSize: initialFontSize(),
   ttsVoice: initialTtsVoice(),
   thinking: read(KEYS.thinking) === 'true',
-  search: !iosClient && read(KEYS.search) === 'true',
+  search: read(KEYS.search) === 'true',
   siderCollapsed: read(KEYS.siderCollapsed) === 'true',
   // 阈值存百分比整数（30~95），用起来是小数；默认 70%
   compactThreshold: readNumber(KEYS.compactThreshold, 70, 30, 95) / 100,

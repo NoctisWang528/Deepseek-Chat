@@ -78,10 +78,24 @@ final class ChatViewController: UIViewController, WKNavigationDelegate, WKUIDele
             decisionHandler(.allow)
         } else {
             decisionHandler(.cancel)
-            if action.navigationType == .linkActivated, ["https", "http", "mailto"].contains(url.scheme) {
-                UIApplication.shared.open(url)
+            if action.navigationType == .linkActivated || action.targetFrame == nil {
+                openExternalLink(action)
             }
         }
+    }
+
+    // Citation markers use window.open, while source cards use target="_blank".
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        openExternalLink(action)
+        return nil
+    }
+
+    private func openExternalLink(_ action: WKNavigationAction) {
+        let origin = action.sourceFrame.securityOrigin
+        guard origin.protocol == BundleContent.home.scheme, origin.host == BundleContent.home.host,
+              let url = action.request.url, ["https", "http", "mailto"].contains(url.scheme) else { return }
+        UIApplication.shared.open(url)
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

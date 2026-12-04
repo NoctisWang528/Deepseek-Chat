@@ -1664,7 +1664,7 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
             messages,
             thinking: { type: initial.thinking ? 'enabled' : 'disabled' },
             safety_check: SAFETY_CHECK,
-            tools: iosClient ? [] : serverTools((initial.search ?? false) && !ownSearch),
+            tools: serverTools((initial.search ?? false) && !ownSearch),
             ...(temperature === undefined ? {} : { temperature }),
             ...(titleRequests.has(controller) ? { title: { enabled: true } } : {}),
           },

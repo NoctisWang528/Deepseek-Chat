@@ -1,4 +1,3 @@
-import { iosClient } from '../../app/buildTarget.js'
 import clsx from 'clsx'
 import { memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import {
@@ -237,7 +236,7 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
               <span className={styles.toggleLabel}>{t('thinkingSwitch')}</span>
             </button>
           </Tooltip>
-          {!iosClient && <Tooltip content={t('deactivatedSearchTooltip')}>
+          <Tooltip content={t('deactivatedSearchTooltip')}>
             <button
               type="button"
               className={clsx(styles.toggle, search && styles.selected)}
@@ -248,7 +247,7 @@ const Input = ({ sessionId }: { sessionId: string | null }) => {
               <IconGlobeLanguageOutline14 />
               <span className={styles.toggleLabel}>{t('search')}</span>
             </button>
-          </Tooltip>}
+          </Tooltip>
           {!memoryPluginOn ? null : (
             <Tooltip content={memoryEnabled ? t('memoryOnHint') : t('memoryOffHint')}>
               <button
