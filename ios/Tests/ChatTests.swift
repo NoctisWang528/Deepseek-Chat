@@ -42,7 +42,9 @@ final class ChatTests: XCTestCase {
         controller = try XCTUnwrap(scene.windows.compactMap { $0.rootViewController as? ChatViewController }.first)
         try await waitFor("window.__dsAppMounted")
         _ = try await js("localStorage.setItem('chat-demo:locale','en-US'); localStorage.removeItem('chat-demo:api-key')")
+        _ = try await js("window.beforeChatTestReload = true")
         web.reload()
+        try await waitFor("!window.beforeChatTestReload && window.__dsAppMounted")
         try await waitFor("document.querySelector('input[accept*=zip]') && document.documentElement.lang === 'en-US'")
         let mobile = try await js("return matchMedia('(max-width: 767px)').matches") as? Bool
         XCTAssertEqual(mobile, UIDevice.current.userInterfaceIdiom == .phone)
@@ -106,7 +108,9 @@ final class ChatTests: XCTestCase {
 
         // Reload the app with a test-only key, then send using the normal composer and SSE reader.
         _ = try await js("localStorage.setItem('chat-demo:api-key','fixture-key')")
+        _ = try await js("window.beforeChatTestReload = true")
         web.reload()
+        try await waitFor("!window.beforeChatTestReload && window.__dsAppMounted")
         try await waitFor("document.querySelector('textarea') && !document.querySelector('[role=dialog]')")
         _ = try await js("""
             window.fetch = async (url, init) => {
