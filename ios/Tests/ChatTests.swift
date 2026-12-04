@@ -1,3 +1,4 @@
+import QuickLook
 import XCTest
 import WebKit
 @testable import DeepseekChat
@@ -86,6 +87,22 @@ final class ChatTests: XCTestCase {
               files.length === 1 && files[0].blob.size > 1048576;
             """) as? Bool
         XCTAssertEqual(persisted, true)
+        _ = try await js("document.querySelector('button[aria-label=Close]').click()")
+        if mobile == true {
+            _ = try await js("document.querySelector('button[aria-label=\"Open sidebar\"]').click()")
+        }
+        let title = "Array.from(document.querySelectorAll('div')).find(e => e.childElementCount === 0 && e.textContent === 'Archive fixture')"
+        try await waitFor(title)
+        _ = try await js("(" + title + ").click()")
+        try await waitFor("document.body.innerText.includes('Selected answer') && document.querySelector('img[alt=\"sample.png\"]')?.closest('a')")
+        _ = try await js("document.querySelector('img[alt=\"sample.png\"]').closest('a').click()")
+        for _ in 0..<100 where !(controller.presentedViewController is QLPreviewController) {
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        let preview = try XCTUnwrap(controller.presentedViewController as? QLPreviewController)
+        XCTAssertEqual(controller.exporter.fileURL?.lastPathComponent, "sample.png")
+        preview.dismiss(animated: false)
+        controller.exporter.previewControllerDidDismiss(preview)
 
         // Reload the app with a test-only key, then send using the normal composer and SSE reader.
         _ = try await js("localStorage.setItem('chat-demo:api-key','fixture-key')")

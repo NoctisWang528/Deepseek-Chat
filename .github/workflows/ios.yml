@@ -27,11 +27,13 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
         run: |
+          export RUNTIME_VERSION=$(xcrun --sdk iphonesimulator --show-sdk-version | tr . -)
           udid=$(xcrun simctl list devices available -j | python3 -c '
           import json, os, sys
           devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime in reversed(sorted(devices)) if ".iOS-" in runtime
-                     for d in devices[runtime] if d["name"].startswith(os.environ["DEVICE"])))')
-          xcrun simctl boot "$udid"
+          runtime = "com.apple.CoreSimulator.SimRuntime.iOS-" + os.environ["RUNTIME_VERSION"]
+          prefix = "iPad Pro" if os.environ["DEVICE"] == "iPad" else "iPhone"
+          print(next(d["udid"] for d in devices[runtime] if d["name"].startswith(prefix)))')
+          xcrun simctl bootstatus "$udid" -b
           xcodebuild test -project ios/DeepseekChat.xcodeproj -scheme DeepseekChat \
             -destination "id=$udid" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO

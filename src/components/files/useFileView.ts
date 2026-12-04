@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { iosClient } from '../../app/buildTarget.js'
+import { showToast } from '../base/toastState.js'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { getFileViewType, isImage } from '../../services/attachments.js'
 import { loadFile } from '../../services/chat/db.js'
 
@@ -45,5 +47,22 @@ export const useFileView = (source: File | string, name: string) => {
   const image = isImage(type)
   const openInTab = type === 'application/pdf' || (image && type !== 'image/svg+xml')
   const action = openInTab ? { target: '_blank', rel: 'noreferrer' } : { download: name }
-  return { url, image, link: url ? { href: url, ...action } : undefined }
+  const preview = async () => {
+    const { SaveCancelled, saveBlobToDevice } = await import('../../services/saveFile.js')
+    try {
+      const blob = typeof source === 'string' ? await loadFile(source) : source
+      if (blob) {
+        await saveBlobToDevice(blob, name, type, undefined, true)
+      }
+    } catch (error) {
+      if (!(error instanceof SaveCancelled)) {
+        showToast(String(error))
+      }
+    }
+  }
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    void preview()
+  }
+  return { url, image, link: url ? { href: url, ...(iosClient ? { onClick } : action) } : undefined }
 }

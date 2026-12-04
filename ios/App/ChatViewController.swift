@@ -8,7 +8,7 @@ final class BundleContent: NSObject, WKURLSchemeHandler {
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         guard let url = task.request.url, url.host == Self.home.host,
-              let root = Bundle.main.resourceURL?.appendingPathComponent("Web") else {
+              let root = Bundle.main.resourceURL?.appendingPathComponent("Web").standardizedFileURL else {
             task.didFailWithError(URLError(.badURL))
             return
         }

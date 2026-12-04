@@ -1,4 +1,5 @@
 import { iosClient } from '../app/buildTarget.js'
+import { createId } from '../utils/id.js'
 
 /**
  * 把导出文件写到用户自己挑的位置（Android 的 SAF）。
@@ -28,27 +29,30 @@ type SaveFilePlugin = {
   remove: (options: { uri: string }) => Promise<{ deleted?: boolean }>
 }
 
-const plugin = (): SaveFilePlugin | null => {
+type AppleFileBridge = {
+  postMessage: (message: Record<string, string>) => Promise<boolean>
+}
+
+const plugin = (preview: boolean = false): SaveFilePlugin | null => {
   if (iosClient) {
     const bridge = (window as Window & {
-      webkit?: { messageHandlers?: { historyExport?: {
-        postMessage: (message: Record<string, string>) => Promise<boolean>
-      } } }
+      webkit?: { messageHandlers?: { historyExport?: AppleFileBridge } }
     }).webkit?.messageHandlers?.historyExport
     if (!bridge) {
       return null
     }
+    const id = createId()
     return {
       pick: async ({ fileName }) => {
-        await bridge.postMessage({ action: 'begin', name: fileName })
-        return { uri: fileName }
+        await bridge.postMessage({ action: 'begin', id, name: fileName })
+        return { uri: id }
       },
       write: async ({ data }) => {
-        await bridge.postMessage({ action: 'write', data })
+        await bridge.postMessage({ action: 'write', id, data })
         return {}
       },
-      finish: () => bridge.postMessage({ action: 'finish' }),
-      remove: async () => ({ deleted: await bridge.postMessage({ action: 'cancel' }) }),
+      finish: () => bridge.postMessage({ action: preview ? 'preview' : 'finish', id }),
+      remove: async () => ({ deleted: await bridge.postMessage({ action: 'cancel', id }) }),
     }
   }
   const capacitor = (window as { Capacitor?: { Plugins?: Record<string, unknown> } }).Capacitor
@@ -92,9 +96,10 @@ export const saveBlobToDevice = async (
   blob: Blob,
   fileName: string,
   mimeType = 'application/zip',
-  onProgress?: (written: number, total: number) => void
+  onProgress?: (written: number, total: number) => void,
+  preview = false
 ): Promise<string> => {
-  const found = plugin()
+  const found = plugin(preview)
   if (!found) {
     throw new Error('save plugin unavailable')
   }
