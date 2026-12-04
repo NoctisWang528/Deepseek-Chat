@@ -1,3 +1,4 @@
+import { iosClient } from '../../app/buildTarget.js'
 import { translate, type TranslationMessage } from '../../i18n/index.js'
 import { resizeUploadImage } from '../../utils/resizeUploadImage.js'
 import type { ApiCapability } from './capability.js'
@@ -184,7 +185,7 @@ export async function* streamMessage(
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
     },
-    body: JSON.stringify({ ...body, stream: true }),
+    body: JSON.stringify({ ...body, tools: iosClient ? undefined : body.tools, stream: true }),
     signal,
   })
   const contentType = response.headers.get('Content-Type') ?? ''

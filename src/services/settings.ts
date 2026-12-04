@@ -1,3 +1,4 @@
+import { iosClient } from '../app/buildTarget.js'
 import { create } from 'zustand'
 import { API_CAPABILITIES, type ApiCapability } from './api/capability.js'
 import type { TtsVoice } from './api/speech.js'
@@ -245,13 +246,13 @@ export const useSettings = create<Settings>(() => ({
   fontSize: initialFontSize(),
   ttsVoice: initialTtsVoice(),
   thinking: read(KEYS.thinking) === 'true',
-  search: read(KEYS.search) === 'true',
+  search: !iosClient && read(KEYS.search) === 'true',
   siderCollapsed: read(KEYS.siderCollapsed) === 'true',
   // 阈值存百分比整数（30~95），用起来是小数；默认 70%
   compactThreshold: readNumber(KEYS.compactThreshold, 70, 30, 95) / 100,
   compactKeepRounds: readNumber(KEYS.compactKeepRounds, 6, 2, 20),
   compactMode: read(KEYS.compactMode) === 'model' ? 'model' : 'local',
-  memoryPluginEnabled: initialMemoryPluginEnabled(),
+  memoryPluginEnabled: !iosClient && initialMemoryPluginEnabled(),
   memoryServiceUrl: read(KEYS.memoryServiceUrl),
   memoryServiceToken: read(KEYS.memoryServiceToken),
   // 自动整理默认开着：装上就该自己把旧会话收进记忆，不需要用户先学会按按钮

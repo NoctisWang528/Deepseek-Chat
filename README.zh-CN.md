@@ -1,5 +1,7 @@
 # DeepseekChat
 
+[iPhone 与 iPad 原生安装包、自行编译与签名](ios/README.md)
+
 [English](README.md) | 简体中文
 
 一个把整段对话留住的 DeepSeek 聊天客户端：你试过的每个分支、留下的每条回复，都还在。

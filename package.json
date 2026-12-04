@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "rspack serve -c rspack.config.ts",
     "build": "node scripts/build.mjs",
+    "build:ios-web": "CHAT_TARGET=ios NODE_ENV=production rspack build -c rspack.config.ts",
+    "build:ipa": "bash scripts/build-ios.sh",
     "build:panel": "node scripts/build-panel.mjs",
     "type": "tsc -p tsconfig.json",
     "test": "node --experimental-transform-types --experimental-loader ./scripts/ts-test-loader.mjs --test \"src/**/__tests__/*.test.ts\"",

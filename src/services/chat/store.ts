@@ -1,3 +1,4 @@
+import { iosClient } from '../../app/buildTarget.js'
 import { create } from 'zustand'
 import { createId } from '../../utils/id.js'
 import { ApiError, streamMessage } from '../api/client.js'
@@ -326,7 +327,7 @@ const createReply = (): AssistantMessage => {
     id: createId(),
     role: 'assistant',
     createdAt: Date.now(),
-    model: MODEL,
+    model: iosClient ? chatModel() : MODEL,
     thinking,
     search,
     prefix: true,
@@ -1032,7 +1033,7 @@ export const continueReply = (sessionId: string, messageId: string) => {
   const reply: AssistantMessage = {
     ...previous,
     // 未记录请求配置的回复，续写时使用默认模型和当前开关。
-    model: previous.model ?? MODEL,
+    model: previous.model ?? (iosClient ? chatModel() : MODEL),
     thinking: previous.thinking ?? thinking,
     search: previous.search ?? search,
     status: 'pending',
@@ -1616,7 +1617,7 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
         // 联网搜索：配了自己的接口就由客户端先搜，结果作为一对工具块回填给界面，
         // 同时把正文拼进本轮提问；没配才声明服务端工具，交给服务端在对话里执行。
         // 两条路互斥，否则同一轮会搜两遍、钱花两遍。
-        const ownSearch = (initial.search ?? false) && searchEndpointConfigured()
+        const ownSearch = !iosClient && (initial.search ?? false) && searchEndpointConfigured()
         // 续写（有前缀）不重搜：上一轮的结果还在上下文里，重搜会叠出重复的工具块。
         const clientSearch = ownSearch && !prepared.prefix
         if (clientSearch && !searched) {
@@ -1640,7 +1641,7 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
         // 整段自己吞错，记忆读不到就当没有，不影响这次提问。
         // 重新生成时把第几次重来传进去：检索本身是确定的，不轮换就每次拿到同样几条，
         // 模型只能在措辞上做文章（用户看到的就是「形容词换了一轮」）。
-        const memoryContext = await buildMemoryContext(
+        const memoryContext = iosClient ? '' : await buildMemoryContext(
           getSession(sessionId),
           prepared.question.content,
           { attempt: request.previous?.length ?? 0 }
@@ -1663,7 +1664,7 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
             messages,
             thinking: { type: initial.thinking ? 'enabled' : 'disabled' },
             safety_check: SAFETY_CHECK,
-            tools: serverTools((initial.search ?? false) && !ownSearch),
+            tools: iosClient ? [] : serverTools((initial.search ?? false) && !ownSearch),
             ...(temperature === undefined ? {} : { temperature }),
             ...(titleRequests.has(controller) ? { title: { enabled: true } } : {}),
           },

@@ -1,3 +1,5 @@
+import { iosClient } from '../app/buildTarget.js'
+
 /**
  * 把导出文件写到用户自己挑的位置（Android 的 SAF）。
  *
@@ -22,10 +24,33 @@ const CHUNK_SIZE = 1024 * 1024
 type SaveFilePlugin = {
   pick: (options: { fileName: string; mimeType: string }) => Promise<{ uri?: string; cancelled?: boolean }>
   write: (options: { uri: string; data: string; append?: boolean }) => Promise<{ written?: number }>
+  finish?: () => Promise<boolean>
   remove: (options: { uri: string }) => Promise<{ deleted?: boolean }>
 }
 
 const plugin = (): SaveFilePlugin | null => {
+  if (iosClient) {
+    const bridge = (window as Window & {
+      webkit?: { messageHandlers?: { historyExport?: {
+        postMessage: (message: Record<string, string>) => Promise<boolean>
+      } } }
+    }).webkit?.messageHandlers?.historyExport
+    if (!bridge) {
+      return null
+    }
+    return {
+      pick: async ({ fileName }) => {
+        await bridge.postMessage({ action: 'begin', name: fileName })
+        return { uri: fileName }
+      },
+      write: async ({ data }) => {
+        await bridge.postMessage({ action: 'write', data })
+        return {}
+      },
+      finish: () => bridge.postMessage({ action: 'finish' }),
+      remove: async () => ({ deleted: await bridge.postMessage({ action: 'cancel' }) }),
+    }
+  }
   const capacitor = (window as { Capacitor?: { Plugins?: Record<string, unknown> } }).Capacitor
   const found = capacitor?.Plugins?.[PLUGIN_NAME]
   return found ? (found as SaveFilePlugin) : null
@@ -90,6 +115,9 @@ export const saveBlobToDevice = async (
     // 空文件也要建出来：一次 append=false 的空写。
     if (blob.size === 0) {
       await found.write({ uri, data: '', append: false })
+    }
+    if (found.finish && !(await found.finish())) {
+      throw new SaveCancelled()
     }
     return uri
   } catch (error) {

@@ -1,3 +1,4 @@
+import { iosClient } from './buildTarget.js'
 import { useEffect } from 'react'
 import { useTranslate } from '../i18n/index.js'
 import { useSettings } from '../services/settings.js'
@@ -103,7 +104,9 @@ export const App = () => {
   // 进页面顺手问一次更新，问不到就算了，不打扰用户。
   // 放在 App 而不是侧栏里：侧栏收起或移动端抽屉关着时也要能提示。
   useEffect(() => {
-    void runUpdateCheck()
+    if (!iosClient) {
+      void runUpdateCheck()
+    }
   }, [])
 
   // 打开应用时补一段自动整理：导入过的会话不能永远躺在列表里等人按按钮。
@@ -111,7 +114,7 @@ export const App = () => {
   // 手机上没人会主动退出应用，切走再回来是最常见的「下次打开」，所以回到前台
   // 也要再问一次；间隔由 autoDigest 内部的 gap 挡，回前台再频繁也不会重复整理。
   useEffect(() => {
-    if (!ready) {
+    if (!ready || iosClient) {
       return
     }
     void autoDigest().catch(() => {})
@@ -201,7 +204,7 @@ export const App = () => {
         <SearchPanel />
       </div>
       <SettingsDialog />
-      <UpdateDialog />
+      {!iosClient && <UpdateDialog />}
       <HistoryProgress />
       <Toast />
     </>

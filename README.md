@@ -1,5 +1,7 @@
 # DeepseekChat
 
+[Native iPhone and iPad build, IPA and signing instructions](ios/README.md)
+
 English | [简体中文](README.zh-CN.md)
 
 A chat client for the DeepSeek API that keeps the whole conversation: every branch you tried, every reply you kept.

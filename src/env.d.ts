@@ -6,6 +6,7 @@ declare module '*.module.css' {
 declare module '*.css' {}
 
 /** 公开 API 的地址，见 rspack.config.ts 的 createConfig */
+declare const __IOS_CLIENT__: boolean
 declare const __API_ORIGIN__: string
 
 /** 版本清单地址，构建时由 AR_UPDATE_MANIFEST 覆盖；空串表示用 services/update.ts 里的默认值 */

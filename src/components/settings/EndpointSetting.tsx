@@ -1,3 +1,4 @@
+import { iosClient } from '../../app/buildTarget.js'
 import { useState } from 'react'
 import { API_ORIGIN } from '../../services/api/client.js'
 import { probeEndpoint } from '../../services/api/probe.js'
@@ -55,7 +56,7 @@ export const EndpointSetting = () => {
   return (
     <>
       <p className={styles.intro}>{t('endpointsIntro')}</p>
-      {Object.keys(LABELS).map((key) => (
+      {Object.keys(LABELS).filter((key) => !iosClient || key !== 'search').map((key) => (
         <EndpointRow key={key} capability={key as ApiCapability} t={t} />
       ))}
     </>

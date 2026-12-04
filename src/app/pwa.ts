@@ -1,3 +1,4 @@
+import { iosClient } from './buildTarget.js'
 /**
  * PWA 相关的一次性初始化：注册 Service Worker、申请持久化存储。
  *
@@ -52,7 +53,7 @@ const requestPersistentStorage = async () => {
 
 /** 只在真正的浏览器环境里启用，且必须在 window load 之后调用 */
 export const setupPwa = () => {
-  if (isEmbedded() || isNativeApp()) {
+  if (iosClient || isEmbedded() || isNativeApp()) {
     return
   }
   if (document.readyState === 'complete') {
@@ -76,7 +77,7 @@ export const setupPwa = () => {
  * 安卓 App 里数据在应用自己的沙盒里，不会被浏览器的清理策略动到；
  * DSH 面板是桌面宿主里的 iframe，也没有主屏与标签页之说。这两处都不显示那句告知。
  */
-export const isStandaloneWeb = () => !isEmbedded() && !isNativeApp()
+export const isStandaloneWeb = () => !iosClient && !isEmbedded() && !isNativeApp()
 
 /**
  * 是不是 iOS / iPadOS 上的浏览器。

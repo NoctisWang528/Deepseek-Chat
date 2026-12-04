@@ -1,3 +1,4 @@
+import { iosClient } from '../../app/buildTarget.js'
 import clsx from 'clsx'
 import { useRef, useState, type ReactNode } from 'react'
 import {
@@ -114,7 +115,7 @@ const SettingsContent = () => {
         }}
       >
         <div role="tablist" className={styles.navigation}>
-          {sections.map((item) => (
+          {sections.filter((item) => !iosClient || item.value !== 'plugins').map((item) => (
             <button
               key={item.value}
               type="button"
@@ -137,7 +138,7 @@ const SettingsContent = () => {
               <LocaleSetting />
               <TtsVoiceSetting />
               <LocationSetting />
-              <UpdateSetting />
+              {!iosClient && <UpdateSetting />}
             </>
           ) : section === 'context' ? (
             <ContextSetting />

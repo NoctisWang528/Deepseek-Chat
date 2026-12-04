@@ -1,0 +1,428 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6BFDC4EB36D63606A874315D /* history-v3.zip in Resources */ = {isa = PBXBuildFile; fileRef = 6DC2D30624A90101D9761C5D /* history-v3.zip */; };
+		7EE5B280B48B155F084D028B /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D99F6ED3A591EDE7CC3A6EE7 /* ChatViewController.swift */; };
+		D7B7C5744A32D9137A53D541 /* ChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B6D61864073EAE89272AC0 /* ChatTests.swift */; };
+		E39BEDF0701BED5D61DF47E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 854C47B99A4D6B9753E5A744 /* Assets.xcassets */; };
+		EB342BDE4540753DB78C98A1 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 17C6860910B371FD7B2EC2DF /* Web */; };
+		ECCB4FAD3E6D3A63752C8AEA /* ArchiveExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354CE69A6DB57C3F102EC4F0 /* ArchiveExporter.swift */; };
+		FF79DAC43D098013DF45DED5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5126564AAF0F83B985D3FC7B /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B2A99A2FBE353F9EE99FD99A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9A318597ED4AFABE5169BDC4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 88546D2F4E7FFABF62E559FB;
+			remoteInfo = DeepseekChat;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		17C6860910B371FD7B2EC2DF /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = SOURCE_ROOT; };
+		354CE69A6DB57C3F102EC4F0 /* ArchiveExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveExporter.swift; sourceTree = "<group>"; };
+		3E0040D1A24BEB8827BE4519 /* ChatTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChatTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E690C2714D8474D8F2DC7CB /* DeepseekChat.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DeepseekChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		45B6D61864073EAE89272AC0 /* ChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTests.swift; sourceTree = "<group>"; };
+		5126564AAF0F83B985D3FC7B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6DC2D30624A90101D9761C5D /* history-v3.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = "history-v3.zip"; sourceTree = "<group>"; };
+		854C47B99A4D6B9753E5A744 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9687FE12137EDF3F590C859F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D99F6ED3A591EDE7CC3A6EE7 /* ChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1F322F1F592F7491FDAE3DB3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E0040D1A24BEB8827BE4519 /* ChatTests.xctest */,
+				3E690C2714D8474D8F2DC7CB /* DeepseekChat.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		666B639000BA2CAE09643BF8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5126564AAF0F83B985D3FC7B /* AppDelegate.swift */,
+				354CE69A6DB57C3F102EC4F0 /* ArchiveExporter.swift */,
+				854C47B99A4D6B9753E5A744 /* Assets.xcassets */,
+				D99F6ED3A591EDE7CC3A6EE7 /* ChatViewController.swift */,
+				9687FE12137EDF3F590C859F /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7EA8B226EFCA7FADFA952FDD = {
+			isa = PBXGroup;
+			children = (
+				17C6860910B371FD7B2EC2DF /* Web */,
+				666B639000BA2CAE09643BF8 /* App */,
+				7EBBB658D614A2AB5BF392BD /* Tests */,
+				1F322F1F592F7491FDAE3DB3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7EBBB658D614A2AB5BF392BD /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				45B6D61864073EAE89272AC0 /* ChatTests.swift */,
+				6DC2D30624A90101D9761C5D /* history-v3.zip */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		653A5263EE16E29873AFF2F4 /* ChatTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28065CB783AA577727D7BB20 /* Build configuration list for PBXNativeTarget "ChatTests" */;
+			buildPhases = (
+				BA632283F7A679268323D954 /* Sources */,
+				938B6C275AAFAA06395171F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				748C14EB319A554BD47A045F /* PBXTargetDependency */,
+			);
+			name = ChatTests;
+			packageProductDependencies = (
+			);
+			productName = ChatTests;
+			productReference = 3E0040D1A24BEB8827BE4519 /* ChatTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		88546D2F4E7FFABF62E559FB /* DeepseekChat */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A7458C12885FCE5A27BC58E9 /* Build configuration list for PBXNativeTarget "DeepseekChat" */;
+			buildPhases = (
+				7D735CCF2CCCECA3879A52AA /* Sources */,
+				5F635F4DE0E48BBF77930303 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeepseekChat;
+			packageProductDependencies = (
+			);
+			productName = DeepseekChat;
+			productReference = 3E690C2714D8474D8F2DC7CB /* DeepseekChat.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9A318597ED4AFABE5169BDC4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = AFB78B3683DC88C7ADE13120 /* Build configuration list for PBXProject "DeepseekChat" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7EA8B226EFCA7FADFA952FDD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1F322F1F592F7491FDAE3DB3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				88546D2F4E7FFABF62E559FB /* DeepseekChat */,
+				653A5263EE16E29873AFF2F4 /* ChatTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5F635F4DE0E48BBF77930303 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E39BEDF0701BED5D61DF47E4 /* Assets.xcassets in Resources */,
+				EB342BDE4540753DB78C98A1 /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		938B6C275AAFAA06395171F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BFDC4EB36D63606A874315D /* history-v3.zip in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D735CCF2CCCECA3879A52AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF79DAC43D098013DF45DED5 /* AppDelegate.swift in Sources */,
+				ECCB4FAD3E6D3A63752C8AEA /* ArchiveExporter.swift in Sources */,
+				7EE5B280B48B155F084D028B /* ChatViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA632283F7A679268323D954 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7B7C5744A32D9137A53D541 /* ChatTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		748C14EB319A554BD47A045F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 88546D2F4E7FFABF62E559FB /* DeepseekChat */;
+			targetProxy = B2A99A2FBE353F9EE99FD99A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3DEF2CA4268335AA3F2553B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.noctiswang528.DeepseekChat.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeepseekChat.app/DeepseekChat";
+			};
+			name = Debug;
+		};
+		5BC157DDE2E87CE0F8A2E8A0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.2.14;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		73189A0D5F8E4C2BB7123736 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.noctiswang528.DeepseekChat;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CFE8F849056291B823E33EEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.noctiswang528.DeepseekChat.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeepseekChat.app/DeepseekChat";
+			};
+			name = Release;
+		};
+		D944ECDDE1A658D8E721E0E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.2.14;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EDBA9889A61A41215283918A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.noctiswang528.DeepseekChat;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		28065CB783AA577727D7BB20 /* Build configuration list for PBXNativeTarget "ChatTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3DEF2CA4268335AA3F2553B2 /* Debug */,
+				CFE8F849056291B823E33EEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A7458C12885FCE5A27BC58E9 /* Build configuration list for PBXNativeTarget "DeepseekChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73189A0D5F8E4C2BB7123736 /* Debug */,
+				EDBA9889A61A41215283918A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AFB78B3683DC88C7ADE13120 /* Build configuration list for PBXProject "DeepseekChat" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D944ECDDE1A658D8E721E0E0 /* Debug */,
+				5BC157DDE2E87CE0F8A2E8A0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9A318597ED4AFABE5169BDC4 /* Project object */;
+}

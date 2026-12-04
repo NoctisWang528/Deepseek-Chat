@@ -22,3 +22,8 @@ tmp/
 
 # 本地探针脚本，不进仓库
 tmp-probe/
+
+/.ios-build/
+/ios/Web/
+/artifacts/
+xcuserdata/

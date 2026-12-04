@@ -31,7 +31,7 @@ export const createConfig = ({
   mode: dev ? 'development' : 'production',
   entry: './src/main.tsx',
   output: {
-    path: path.resolve(root, 'dist'),
+    path: path.resolve(root, process.env.CHAT_TARGET === 'ios' ? 'ios/Web' : 'dist'),
     // 运行时按当前脚本地址推导资源路径，file:// 下异步 chunk、字体都按相对位置加载
     publicPath: 'auto',
     filename: 'static/js/[name].[contenthash:8].js',
@@ -81,6 +81,7 @@ export const createConfig = ({
       meta: { 'application-version': version },
     }),
     new rspack.DefinePlugin({
+      __IOS_CLIENT__: JSON.stringify(process.env.CHAT_TARGET === 'ios'),
       __API_ORIGIN__: JSON.stringify(apiOrigin),
       // 版本清单地址：平时用源码里的默认值，本地验证时可以改成别的地址
       __UPDATE_MANIFEST__: JSON.stringify(process.env.AR_UPDATE_MANIFEST ?? ''),
